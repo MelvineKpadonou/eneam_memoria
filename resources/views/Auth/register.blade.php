@@ -5,48 +5,66 @@
 @section('content')
     <h5 class="card-title mb-4">Créer un compte</h5>
 
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <div class="mb-3">
-            <label for="nom" class="form-label">Nom</label>
-            <input id="nom" type="text" class="form-control @error('nom') is-invalid @enderror" name="nom"
-                value="{{ old('nom') }}" required autofocus autocomplete="family-name">
-            @error('nom')
-                <div class="invalid-feedback d-block">{{ $message }}</div>
-            @enderror
+        <!-- Nom et Prénom -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" name="nom" id="nom" class="form-control @error('nom') is-invalid @enderror"
+                    value="{{ old('nom') }}" required autofocus>
+                @error('nom')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+            <div class="col-md-6">
+                <label for="prenom" class="form-label">Prénom</label>
+                <input type="text" name="prenom" id="prenom" class="form-control @error('prenom') is-invalid @enderror"
+                    value="{{ old('prenom') }}" required>
+                @error('prenom')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
         </div>
 
-        <div class="mb-3">
-            <label for="prenom" class="form-label">Prénom</label>
-            <input id="prenom" type="text" class="form-control @error('prenom') is-invalid @enderror" name="prenom"
-                value="{{ old('prenom') }}" required autocomplete="given-name">
-            @error('prenom')
-                <div class="invalid-feedback d-block">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="mb-3">
-            <label for="matricule" class="form-label">Matricule</label>
-            <input id="matricule" type="text" class="form-control @error('matricule') is-invalid @enderror" name="matricule"
-                value="{{ old('matricule') }}" required>
-            @error('matricule')
-                <div class="invalid-feedback d-block">{{ $message }}</div>
-            @enderror
-        </div>
-
+        <!-- Email -->
         <div class="mb-3">
             <label for="email" class="form-label">Adresse e-mail</label>
-            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email"
-                value="{{ old('email') }}" required autocomplete="username">
+            <input type="email" name="email" id="email" class="form-control @error('email') is-invalid @enderror"
+                value="{{ old('email') }}" required>
+            <small class="text-muted">Utilisez votre e-mail professionnel si vous êtes admin/validateur.</small>
             @error('email')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
         </div>
 
+        <!-- Matricule -->
         <div class="mb-3">
-            <label>Je suis :</label>
-            <select name="role_demande" class="form-control" required>
+            <label for="matricule" class="form-label">Matricule (Étudiants uniquement)</label>
+            <input type="text" name="matricule" id="matricule" class="form-control @error('matricule') is-invalid @enderror"
+                value="{{ old('matricule') }}">
+            <small class="text-muted">Laissez vide si vous êtes administrateur ou validateur.</small>
+            @error('matricule')
+                <div class="invalid-feedback d-block">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <!-- Rôle demandé -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Je suis :</label>
+            <select name="role_demande" id="role_demande" class="form-select @error('role_demande') is-invalid @enderror"
+                required>
                 <option value="lecteur" {{ old('role_demande') == 'lecteur' ? 'selected' : '' }}>
                     Étudiant en 1ère ou 2ème année (Lecteur)
                 </option>
@@ -54,30 +72,39 @@
                     Étudiant en 3ème année (Auteur)
                 </option>
             </select>
-            <small class="text-muted">
-                Votre rôle sera vérifié par l'administration.
-            </small>
-        </div>
-
-        <div class="mb-3">
-            <label for="password" class="form-label">Mot de passe</label>
-            <input id="password" type="password" class="form-control @error('password') is-invalid @enderror"
-                name="password" required autocomplete="new-password">
-            @error('password')
+            @error('role_demande')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
         </div>
 
-        <div class="mb-4">
-            <label for="password_confirmation" class="form-label">Confirmer le mot de passe</label>
-            <input id="password_confirmation" type="password" class="form-control" name="password_confirmation" required
-                autocomplete="new-password">
+        <!-- Mot de passe -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" name="password" id="password"
+                    class="form-control @error('password') is-invalid @enderror" required>
+                <small class="text-muted">Admins : tapez n'importe quoi.</small>
+                @error('password')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+            <div class="col-md-6">
+                <label for="password_confirmation" class="form-label">Confirmer</label>
+                <input type="password" name="password_confirmation" id="password_confirmation" class="form-control"
+                    required>
+                <small class="text-muted">Admins : retapez n'importe quoi.</small>
+            </div>
         </div>
 
-        <div class="d-flex align-items-center justify-content-between">
-            <a href="{{ route('login') }}" class="text-sm">Déjà inscrit ?</a>
-
+        <!-- Bouton -->
+        <div class="d-grid mb-3">
             <button type="submit" class="btn btn-primary">S'inscrire</button>
         </div>
+
+        <!-- Lien vers connexion -->
+        <p class="text-center mb-0">
+            Déjà un compte ?
+            <a href="{{ route('login') }}">Se connecter</a>
+        </p>
     </form>
 @endsection

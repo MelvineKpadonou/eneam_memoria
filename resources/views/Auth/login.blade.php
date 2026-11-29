@@ -3,8 +3,13 @@
 @section('titre', 'Connexion')
 
 @section('content')
-    @if (session('status'))
-        <div class="alert alert-success">{{ session('status') }}</div>
+    @if (session('success'))
+        <div class="alert alert-success text-center">
+            <i class="bi bi-check-circle-fill fs-4 d-block mb-2"></i>
+            {!! session('success') !!}
+            <hr>
+            <small>Copiez ce mot de passe et utilisez-le pour vous connecter.</small>
+        </div>
     @endif
 
     <h5 class="card-title mb-4">Connexion</h5>

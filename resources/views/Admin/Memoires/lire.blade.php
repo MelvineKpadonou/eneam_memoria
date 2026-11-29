@@ -15,15 +15,11 @@
                 </div>
             </div>
             <div class="page-title-actions">
-                <a href="{{ route('memoires.show', $memoire) }}" class="btn-shadow btn btn-secondary me-2">
+                <a href="{{ route('admin.memoires.index', $memoire) }}" class="btn-shadow btn btn-secondary me-2">
                     Retour à la fiche
                 </a>
 
-                @if ($memoire->telechargement_autorise)
-                    <a href="{{ route('memoires.telecharger', $memoire) }}" class="btn-shadow btn btn-primary">
-                        Télécharger
-                    </a>
-                @endif
+               
             </div>
         </div>
     </div>

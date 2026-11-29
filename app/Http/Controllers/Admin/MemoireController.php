@@ -40,20 +40,29 @@ class MemoireController extends Controller
     }
 
     // Rejeter un mémoire
-    public function rejeter(Request $request, Memoire $memoire)
-    {
-        $request->validate(['motif' => 'required|string']);
-        $memoire->update([
-            'statut' => 'rejete',
-            'motif_rejet' => $request->motif,
-        ]);
+  public function rejeter(Request $request, Memoire $memoire)
+{
+    $request->validate([
+        'motif_rejet' => 'required|string|min:5',
+    ]);
 
-        return back()->with('success', 'Mémoire rejeté.');
-    }
+    $memoire->update([
+        'statut' => 'rejete',
+        'motif_rejet' => $request->motif_rejet,
+    ]);
+
+    
+    return redirect()->route('admin.memoires.index')->with('success', 'Le mémoire a été rejeté avec succès.');
+}
 
     // Lecture en ligne (pour l'admin)
     public function lire(Memoire $memoire)
     {
         return view('Admin.Memoires.lire', ['memoire' => $memoire]); // ✅
     }
+
+    public function formRejet(Memoire $memoire)
+{
+    return view('Admin.Memoires.rejeter', compact('memoire'));
+}
 }

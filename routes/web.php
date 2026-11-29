@@ -19,7 +19,7 @@ use App\Http\Controllers\Admin\MotCleController as AdminMotCleController;
 use App\Http\Controllers\Etudiant\FavoriController as EtudiantFavoriController;
 use App\Http\Controllers\Etudiant\HistoriqueController as EtudiantHistoriqueController;
 use App\Http\Controllers\Etudiant\MemoireController as EtudiantMemoireController;
-use App\Http\Controllers\Etudiant\ProfileController as EtudiantProfileController; 
+use App\Http\Controllers\Etudiant\ProfileController as EtudiantProfileController;
 
 // ==========================================
 // 1. PAGE D'ACCUEIL (VISITEURS)
@@ -82,9 +82,7 @@ Route::middleware(['auth', 'role:validateur'])->prefix('validateur')->name('vali
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
 
     // --- TABLEAU DE BORD ADMIN ---
-    Route::get('/dashboard', function () {
-        return view('dashbord');
-    })->name('dashboard');
+  Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     // --- MÉMOIRES (ADMIN) ---
     Route::get('/memoires', [AdminMemoireController::class, 'index'])->name('memoires.index');
@@ -110,6 +108,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [AdminProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::post('/memoires/{memoire}/valider', [AdminMemoireController::class, 'valider'])->name('memoires.valider');
+    Route::post('/memoires/{memoire}/rejeter', [AdminMemoireController::class, 'rejeter'])->name('memoires.rejeter');
+    Route::get('/memoires/{memoire}/rejeter', [AdminMemoireController::class, 'formRejet'])->name('memoires.formRejet');
 });
 
 require __DIR__.'/auth.php';
