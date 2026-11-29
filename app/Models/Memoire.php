@@ -33,7 +33,6 @@ class Memoire extends Model
     {
         return $this->belongsTo(User::class, 'auteur_id');
     }
-  
 
     public function encadreur(): BelongsTo
     {

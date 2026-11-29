@@ -59,22 +59,22 @@
                             <div class="card-footer bg-light border-top d-flex justify-content-between gap-2">
                                 <!-- Bouton Voir (Fiche détaillée) -->
                                 <a href="{{ route('memoires.show', $memoire) }}" class="btn btn-sm btn-outline-primary flex-fill" title="Voir la fiche">
-                                    <i class="bi bi-eye"></i> Voir
+                                    <i class="bi bi-eye"></i>
                                 </a>
 
                                 <!-- Bouton Lire (PDF.js) -->
                                 <a href="{{ route('memoires.lire', $memoire) }}" class="btn btn-sm btn-outline-info flex-fill" title="Lire en ligne" target="_blank">
-                                    <i class="bi bi-book"></i> Lire
+                                    <i class="bi bi-book"></i>
                                 </a>
 
                                 <!-- Bouton Télécharger -->
                                 @if($memoire->telechargement_autorise || auth()->user()->role === 'admin' || auth()->id() === $memoire->auteur_id)
                                     <a href="{{ route('memoires.telecharger', $memoire) }}" class="btn btn-sm btn-outline-success flex-fill" title="Télécharger le PDF">
-                                        <i class="bi bi-download"></i> PDF
+                                        <i class="bi bi-download"></i>
                                     </a>
                                 @else
                                     <button class="btn btn-sm btn-outline-secondary flex-fill" disabled title="Téléchargement désactivé pour ce mémoire">
-                                        <i class="bi bi-lock"></i> PDF
+                                        <i class="bi bi-lock"></i> 
                                     </button>
                                 @endif
                             </div>

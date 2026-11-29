@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Memoire;
-use App\Models\Filiere;
 use App\Models\AnneeAcademique;
+use App\Models\Filiere;
+use App\Models\Memoire;
 use Illuminate\Http\Request;
 
 class MemoireController extends Controller
@@ -35,6 +35,7 @@ class MemoireController extends Controller
     public function valider(Memoire $memoire)
     {
         $memoire->update(['statut' => 'valide']);
+
         return back()->with('success', 'Mémoire validé.');
     }
 
@@ -46,6 +47,7 @@ class MemoireController extends Controller
             'statut' => 'rejete',
             'motif_rejet' => $request->motif,
         ]);
+
         return back()->with('success', 'Mémoire rejeté.');
     }
 

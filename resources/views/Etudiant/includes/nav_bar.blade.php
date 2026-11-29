@@ -55,8 +55,7 @@
                     @endif
 
                     <li>
-                        <a href="{{ Route::has('profile.edit') ? route('profile.edit') : '#' }}"
-                            class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                        <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
                             Mon profil
                         </a>
                     </li>

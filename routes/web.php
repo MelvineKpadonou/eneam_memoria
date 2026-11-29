@@ -7,22 +7,19 @@
 // Contrôleurs Admin
 use App\Http\Controllers\Admin\AnneeAcademiqueController as AdminAnneeAcademiqueController;
 use App\Http\Controllers\Admin\FiliereController as AdminFiliereController;
-use App\Http\Controllers\MotCleController;
+use App\Http\Controllers\Admin\MemoireController as AdminMemoireController;
 use App\Http\Controllers\Admin\StatistiqueController as AdminStatistiqueController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\ValidateurController as AdminValidateurController;
 use App\Http\Controllers\Admin\ValidationMemoireController as AdminValidationMemoireController;
-use App\Http\Controllers\Admin\MemoireController as AdminMemoireController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
+use App\Http\Controllers\Admin\MotCleController as AdminMotCleController;
 
 // Contrôleurs Étudiant
 use App\Http\Controllers\Etudiant\FavoriController as EtudiantFavoriController;
 use App\Http\Controllers\Etudiant\HistoriqueController as EtudiantHistoriqueController;
 use App\Http\Controllers\Etudiant\MemoireController as EtudiantMemoireController;
-
-// Contrôleur commun
-use App\Http\Controllers\ProfileController;
-
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Etudiant\ProfileController as EtudiantProfileController; 
 
 // ==========================================
 // 1. PAGE D'ACCUEIL (VISITEURS)
@@ -62,10 +59,10 @@ Route::middleware(['auth', 'CheckStudentProfile'])->group(function () {
     Route::delete('/favoris/{memoire}', [EtudiantFavoriController::class, 'destroy'])->name('favoris.destroy');
     Route::get('/historique', [EtudiantHistoriqueController::class, 'index'])->name('historique.index');
 
-    // --- PROFIL ---
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // --- PROFIL ÉTUDIANT ---
+    Route::get('/profile', [EtudiantProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [EtudiantProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [EtudiantProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 // ==========================================
@@ -84,10 +81,9 @@ Route::middleware(['auth', 'role:validateur'])->prefix('validateur')->name('vali
 // ==========================================
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
 
-    // --- TABLEAU DE BORD ADMIN (CORRIGÉ) ---
-    // Le middleware 'auth' est déjà appliqué par le groupe parent, pas besoin de le remettre.
+    // --- TABLEAU DE BORD ADMIN ---
     Route::get('/dashboard', function () {
-        return view('dashbord'); // ou 'dashboard' selon le nom exact de votre fichier
+        return view('dashbord');
     })->name('dashboard');
 
     // --- MÉMOIRES (ADMIN) ---
@@ -105,10 +101,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // --- RÉFÉRENTIELS ---
     Route::resource('filieres', AdminFiliereController::class);
     Route::resource('annees', AdminAnneeAcademiqueController::class);
-    Route::resource('mots-cles', MotCleController::class); 
+    Route::resource('mots-cles', AdminMotCleController::class);
 
     // --- STATISTIQUES ---
     Route::get('/statistiques', [AdminStatistiqueController::class, 'index'])->name('statistiques');
+
+    // --- PROFIL ADMIN ---
+    Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [AdminProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__.'/auth.php';

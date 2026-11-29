@@ -10,8 +10,8 @@
                 <!-- En-tête de la carte -->
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h5 class="mb-0 fw-bold">Déposer un nouveau mémoire</h5>
-                    <a href="{{ route('memoires.index') }}" class="btn btn-secondary btn-sm">
-                        <i class="bi bi-arrow-left"></i> Retour au catalogue
+                    <a href="{{ route('memoires.mes') }}" class="btn btn-secondary btn-sm">
+                        <i class="bi bi-arrow-left"></i> Retour 
                     </a>
                 </div>
 

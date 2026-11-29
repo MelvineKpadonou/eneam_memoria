@@ -3,15 +3,14 @@
 namespace App\Http\Controllers\Etudiant;
 
 use App\Http\Controllers\Controller;
-use App\Models\Memoire;
-use App\Models\Filiere;
 use App\Models\AnneeAcademique;
+use App\Models\Filiere;
+use App\Models\Memoire;
 use App\Models\MotCle;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class MemoireController extends Controller
@@ -42,6 +41,7 @@ class MemoireController extends Controller
     {
         // On charge les relations pour éviter les requêtes inutiles (N+1)
         $memoire->load(['auteur', 'filiere', 'anneeAcademique', 'motCles']);
+
         return view('Etudiant.memoires.show', ['memoire' => $memoire]);
     }
 
@@ -121,7 +121,7 @@ class MemoireController extends Controller
 
         return response()->download(
             Storage::disk('local')->path($memoire->fichier_path),
-            Str::slug($memoire->titre) . '.pdf',
+            Str::slug($memoire->titre).'.pdf',
             ['Content-Type' => 'application/pdf']
         );
     }
@@ -141,7 +141,7 @@ class MemoireController extends Controller
             Storage::disk('local')->path($memoire->fichier_path),
             [
                 'Content-Type' => 'application/pdf',
-                'Content-Disposition' => 'inline; filename="' . Str::slug($memoire->titre) . '.pdf"',
+                'Content-Disposition' => 'inline; filename="'.Str::slug($memoire->titre).'.pdf"',
             ]
         );
     }

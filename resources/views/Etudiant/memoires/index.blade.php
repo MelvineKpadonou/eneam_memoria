@@ -14,16 +14,12 @@
                         <i class="bi bi-journal-bookmark-fill text-primary me-2"></i>
                         Liste des mémoires
                     </h5>
-                    <a href="{{ route('memoires.create') }}" class="btn btn-primary d-flex align-items-center gap-2">
-                        <i class="bi bi-plus-lg"></i>
-                        <span>Nouveau mémoire</span>
-                    </a>
+                    
                 </div>
 
                 <!-- Corps de la carte -->
                 <div class="card-body p-4">
                     <div class="table-responsive">
-                        <!-- 👇 L'ID memoires-table est INDISPENSABLE pour DataTables -->
                         <table id="memoires-table" class="table table-hover align-middle w-100" style="width:100%">
                             <thead class="table-light">
                                 <tr>
@@ -47,12 +43,48 @@
                                     </td>
                                     <td>{{ $memoire->anneeAcademique->annee }}</td>
                                     <td class="text-end">
-                                        <a href="{{ route('memoires.show', $memoire) }}" class="btn btn-sm btn-outline-primary me-1" title="Voir">
-                                            <i class="bi bi-eye"></i>
-                                        </a>
-                                        <a href="{{ route('memoires.edit', $memoire) }}" class="btn btn-sm btn-outline-secondary" title="Modifier">
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
+                                        <div class="d-flex justify-content-end gap-1">
+                                            <!-- 1. Bouton Voir (Fiche) -->
+                                            <a href="{{ route('memoires.show', $memoire) }}" class="btn btn-sm btn-outline-primary" title="Voir la fiche">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+
+                                            <!-- 2. Bouton Lire (PDF.js) -->
+                                            <a href="{{ route('memoires.lire', $memoire) }}" class="btn btn-sm btn-outline-info" title="Lire en ligne" target="_blank">
+                                                <i class="bi bi-book"></i>
+                                            </a>
+
+                                            <!-- 3. Bouton Télécharger -->
+                                            @if($memoire->telechargement_autorise || auth()->user()->role === 'admin' || auth()->id() === $memoire->auteur_id)
+                                                <a href="{{ route('memoires.telecharger', $memoire) }}" class="btn btn-sm btn-outline-success" title="Télécharger le PDF">
+                                                    <i class="bi bi-download"></i>
+                                                </a>
+                                            @else
+                                                <button class="btn btn-sm btn-outline-secondary" disabled title="Téléchargement désactivé">
+                                                    <i class="bi bi-lock"></i>
+                                                </button>
+                                            @endif
+
+                                            <!-- 4. Bouton Favoris (Ajouter / Retirer) -->
+                                            @if(auth()->user()->favoris->contains($memoire->id))
+                                                {{-- Si déjà en favori : bouton pour retirer (cœur plein) --}}
+                                                <form action="{{ route('favoris.destroy', $memoire) }}" method="POST" class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger" title="Retirer des favoris">
+                                                        <i class="bi bi-heart-fill"></i>
+                                                    </button>
+                                                </form>
+                                            @else
+                                                {{-- Si pas encore en favori : bouton pour ajouter (cœur vide) --}}
+                                                <form action="{{ route('favoris.store', $memoire) }}" method="POST" class="d-inline">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Ajouter aux favoris">
+                                                        <i class="bi bi-heart"></i>
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                                 @empty
@@ -66,10 +98,6 @@
                             </tbody>
                         </table>
                     </div>
-
-                    <!-- ❌ On retire la pagination Laravel (car DataTables gère la sienne) -->
-                    {{-- {{ $memoires->links() }} --}}
-
                 </div>
             </div>
 
@@ -91,11 +119,11 @@
             "language": {
                 "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json"
             },
-            "pageLength": 10, // Nombre d'éléments par page
-            "order": [[ 3, "desc" ]], // Tri par défaut sur l'année (colonne 3) en ordre décroissant
-            "responsive": true, // Rend le tableau adaptatif sur mobile
+            "pageLength": 10,
+            "order": [[ 3, "desc" ]],
+            "responsive": true,
             "columnDefs": [
-                { "orderable": false, "targets": 4 } // Désactive le tri sur la colonne "Actions"
+                { "orderable": false, "targets": 4 }
             ]
         });
     });
