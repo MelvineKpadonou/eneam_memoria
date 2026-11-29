@@ -7,7 +7,7 @@
 
                 <li class="app-sidebar__heading">Accueil</li>
                 <li>
-                    <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'mm-active' : '' }}">
+                    <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'mm-active' : '' }}">
                         <i class="metismenu-icon pe-7s-home"></i>
                         Tableau de bord
                     </a>

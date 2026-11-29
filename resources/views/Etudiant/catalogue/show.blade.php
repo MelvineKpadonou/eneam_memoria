@@ -16,7 +16,7 @@
               <span class="memoire-filiere">{{ $memoire->filiere->nom }}</span>
               <span class="memoire-annee">{{ $memoire->anneeAcademique->annee }}</span>
               <h2>{{ $memoire->titre }}</h2>
-              <p class="memoire-auteur">Auteur : {{ $memoire->etudiant->name }}</p>
+              <p class="memoire-auteur">Auteur : {{ $memoire->auteur->name }}</p>
               <div class="memoire-meta">
                 <span>Mots-clés:</span>
                 @foreach ($memoire->motsCles as $motCle)

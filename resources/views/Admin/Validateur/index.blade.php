@@ -38,7 +38,7 @@
                                 @forelse($memoires as $memoire)
                                 <tr>
                                     <td>{{ $memoire->titre }}</td>
-                                    <td>{{ $memoire->etudiant->name }}</td>
+                                    <td>{{ $memoire->auteur->name }}</td>
                                     <td>{{ $memoire->filiere->nom }}</td>
                                     <td>
                                         <a href="{{ route('validateur.show', $memoire) }}" class="btn btn-sm btn-icon btn-secondary"><i class="pe-7s-eye"></i></a>

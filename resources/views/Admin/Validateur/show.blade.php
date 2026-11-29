@@ -28,7 +28,7 @@
 
                     <div>
                         <h3 class="text-lg font-medium text-gray-900">Auteur</h3>
-                        <p class="mt-1 text-gray-600">{{ $memoire->etudiant->name }}</p>
+                        <p class="mt-1 text-gray-600">{{ $memoire->auteur->name }}</p>
                     </div>
 
                     <div>

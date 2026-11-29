@@ -42,7 +42,7 @@
                                 @forelse($memoires as $memoire)
                                 <tr>
                                     <td>{{ $memoire->titre }}</td>
-                                    <td>{{ $memoire->etudiant->name }}</td>
+                                    <td>{{ $memoire->auteur->name }}</td>
                                     <td>{{ $memoire->filiere->nom }}</td>
                                     <td>{{ $memoire->anneeAcademique->annee }}</td>
                                     <td>

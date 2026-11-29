@@ -1,29 +1,25 @@
-@extends('layout')
+@extends('Etudiant.includes.layout')
 
 @section('titre', 'Déposer un mémoire')
 
 @section('content')
-    <div class="app-page-title">
-        <div class="page-title-wrapper">
-            <div class="page-title-heading">
-                <div class="page-title-icon">
-                    <i class="pe-7s-albums icon-gradient bg-mean-fruit"></i>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <!-- En-tête de la carte -->
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">Déposer un nouveau mémoire</h5>
+                    <a href="{{ route('memoires.index') }}" class="btn btn-secondary btn-sm">
+                        <i class="bi bi-arrow-left"></i> Retour au catalogue
+                    </a>
                 </div>
-                <div>
-                    Déposer un mémoire
-                    <div class="page-title-subheading">Ajoutez un nouveau mémoire</div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="row">
-        <div class="col-lg-8 offset-lg-2">
-            <div class="main-card mb-3 card">
+                <!-- Corps de la carte -->
                 <div class="card-body">
-
                     @if ($errors->any())
                         <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
                             Le formulaire contient des erreurs. Corrigez les champs en rouge.
                         </div>
                     @endif
@@ -31,33 +27,38 @@
                     <form action="{{ route('memoires.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
-                        {{-- Auteur : l'étudiant connecté (non modifiable) --}}
-                        <div class="form-group">
-                            <label for="auteur">Auteur</label>
-                            <input type="text" id="auteur" class="form-control"
+                        <!-- Auteur (non modifiable) -->
+                        <div class="mb-3">
+                            <label for="auteur" class="form-label fw-bold">Auteur</label>
+                            <input type="text" id="auteur" class="form-control bg-light"
                                    value="{{ auth()->user()->prenom }} {{ auth()->user()->nom }}" disabled>
                         </div>
 
-                        <div class="form-group">
-                            <label for="titre">Titre du mémoire</label>
+                        <!-- Titre -->
+                        <div class="mb-3">
+                            <label for="titre" class="form-label fw-bold">Titre du mémoire</label>
                             <input type="text" name="titre" id="titre" value="{{ old('titre') }}" required
-                                   class="form-control @error('titre') is-invalid @enderror">
+                                   class="form-control @error('titre') is-invalid @enderror"
+                                   placeholder="Entrez le titre de votre mémoire">
                             @error('titre') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="form-group">
-                            <label for="resume">Résumé</label>
+                        <!-- Résumé -->
+                        <div class="mb-3">
+                            <label for="resume" class="form-label fw-bold">Résumé</label>
                             <textarea name="resume" id="resume" rows="5" required minlength="50"
-                                      class="form-control @error('resume') is-invalid @enderror">{{ old('resume') }}</textarea>
+                                      class="form-control @error('resume') is-invalid @enderror"
+                                      placeholder="Rédigez un résumé de votre mémoire (50 caractères minimum)...">{{ old('resume') }}</textarea>
                             <small class="form-text text-muted">50 caractères minimum.</small>
                             @error('resume') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="form-row">
-                            <div class="form-group col-md-6">
-                                <label for="filiere_id">Filière</label>
+                        <!-- Filière et Année -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="filiere_id" class="form-label fw-bold">Filière</label>
                                 <select name="filiere_id" id="filiere_id" required
-                                        class="form-control @error('filiere_id') is-invalid @enderror">
+                                        class="form-select @error('filiere_id') is-invalid @enderror">
                                     <option value="" disabled {{ old('filiere_id') ? '' : 'selected' }}>Sélectionner une filière</option>
                                     @foreach ($filieres as $filiere)
                                         <option value="{{ $filiere->id }}" {{ old('filiere_id') == $filiere->id ? 'selected' : '' }}>
@@ -68,14 +69,14 @@
                                 @error('filiere_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
 
-                            <div class="form-group col-md-6">
-                                <label for="annee_academique_id">Année académique</label>
+                            <div class="col-md-6">
+                                <label for="annee_academique_id" class="form-label fw-bold">Année académique</label>
                                 <select name="annee_academique_id" id="annee_academique_id" required
-                                        class="form-control @error('annee_academique_id') is-invalid @enderror">
+                                        class="form-select @error('annee_academique_id') is-invalid @enderror">
                                     <option value="" disabled {{ old('annee_academique_id') ? '' : 'selected' }}>Sélectionner une année</option>
                                     @foreach ($anneesAcademiques as $annee)
                                         <option value="{{ $annee->id }}" {{ old('annee_academique_id') == $annee->id ? 'selected' : '' }}>
-                                            {{ $annee->libelle }}
+                                            {{ $annee->libelle ?? $annee->annee }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -83,11 +84,10 @@
                             </div>
                         </div>
 
-                       
-
-                        <div class="form-group">
-                            <label>Mots-clés</label>
-                            <div>
+                        <!-- Mots-clés -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mots-clés</label>
+                            <div class="p-3 bg-light rounded border">
                                 @foreach ($motCles as $motCle)
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="checkbox" name="mot_cles[]"
@@ -99,26 +99,28 @@
                                     </div>
                                 @endforeach
                             </div>
-                            @error('mot_cles') <div class="text-danger small">{{ $message }}</div> @enderror
+                            @error('mot_cles') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="form-group">
-                            <label for="fichier">Fichier du mémoire (PDF)</label>
+                        <!-- Fichier PDF -->
+                        <div class="mb-4">
+                            <label for="fichier" class="form-label fw-bold">Fichier du mémoire (PDF)</label>
                             <input type="file" name="fichier" id="fichier" accept="application/pdf" required
-                                   class="form-control-file @error('fichier') is-invalid @enderror">
+                                   class="form-control @error('fichier') is-invalid @enderror">
                             <small class="form-text text-muted">Format PDF uniquement, 20 Mo maximum.</small>
                             @error('fichier') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                         </div>
 
-                        <div class="text-right">
-                            <a href="{{ route('memoires.index') }}" class="btn btn-secondary">
-                                <i class="pe-7s-back"></i> Annuler
+                        <!-- Boutons d'action -->
+                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                            <a href="{{ route('memoires.index') }}" class="btn btn-outline-secondary">
+                                Annuler
                             </a>
-                            <button type="reset" class="btn btn-outline-secondary">
-                                <i class="pe-7s-close"></i> Effacer
+                            <button type="reset" class="btn btn-outline-danger">
+                                Effacer
                             </button>
                             <button type="submit" class="btn btn-primary">
-                                <i class="pe-7s-upload"></i> Soumettre
+                                <i class="bi bi-cloud-arrow-up"></i> Soumettre le mémoire
                             </button>
                         </div>
                     </form>
@@ -126,4 +128,5 @@
             </div>
         </div>
     </div>
+</div>
 @endsection

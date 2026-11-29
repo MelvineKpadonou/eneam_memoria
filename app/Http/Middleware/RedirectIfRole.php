@@ -35,13 +35,13 @@ class RedirectIfRole
         }
 
         if ($user->role === 'admin') {
-            return redirect()->route('dashboard');
+            return redirect()->route('admin.dashboard');
         }
 
         if ($user->role === 'validateur') {
             return redirect()->route('validateur.index');
         }
 
-        return redirect()->route('dashboard');
+        return redirect()->route('admin.dashboard');
     }
 }

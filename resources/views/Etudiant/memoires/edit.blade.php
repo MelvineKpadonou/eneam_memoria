@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('Etudiant.includes.layout')
 
 @section('titre', 'Modifier le mémoire')
 

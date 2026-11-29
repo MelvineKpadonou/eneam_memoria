@@ -9,7 +9,7 @@ test('la page de connexion se rend', function () {
 });
 
 test('le tableau de bord redirige les invites vers la connexion', function () {
-    $this->get(route('dashboard'))
+    $this->get(route('admin.dashboard'))
         ->assertRedirect(route('login'));
 });
 
@@ -23,7 +23,7 @@ test('le tableau de bord se rend pour un utilisateur connecte', function () {
     ]);
 
     $this->actingAs($user)
-        ->get(route('dashboard'))
+        ->get(route('admin.dashboard'))
         ->assertOk()
         ->assertSee('Tableau de bord');
 });

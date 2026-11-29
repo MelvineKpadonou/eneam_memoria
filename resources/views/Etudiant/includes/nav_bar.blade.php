@@ -3,7 +3,7 @@
 
         {{-- Logo : redirige vers home si visiteur, welcome si connecté --}}
         <a href="{{ auth()->check() ? route('welcome') : url('/') }}" class="logo d-flex align-items-center">
-            
+
             <span class="d-none d-lg-block">ENEAM MEMORIA</span>
         </a>
 
@@ -15,6 +15,13 @@
                         <a href="{{ route('memoires.index') }}"
                             class="{{ request()->routeIs('memoires.index', 'memoires.show') ? 'active' : '' }}">
                             Catalogue
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('memoires.mes') }}"
+                            class="{{ request()->routeIs('memoires.mes') ? 'active' : '' }}">
+                            Mes mémoires
                         </a>
                     </li>
 

@@ -20,7 +20,7 @@
 
                         <p><strong>Téléphone :</strong> <span>...</span></p>
                         <p><strong>E-mail :</strong> <span>...</span></p>
-                        --}}
+                     
                     </div>
             </div>
 
