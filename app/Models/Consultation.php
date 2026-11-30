@@ -3,19 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Consultation extends Model
 {
-    protected $fillable = ['memoire_id', 'conseiller_id', 'user_id', 'note', 'commentaire', 'date_consultation', 'date_lecture'];
+    public $timestamps = false;   // la table n'a pas de colonne updated_at
 
-    public function memoire(): BelongsTo
+    protected $fillable = ['user_id', 'memoire_id', 'date_lecture'];
+
+    protected $casts = [
+        'date_lecture' => 'datetime',
+    ];
+
+    public function user()
     {
-        return $this->belongsTo(Memoire::class);
+        return $this->belongsTo(User::class);
     }
 
-    public function conseiller(): BelongsTo
+    public function memoire()
     {
-        return $this->belongsTo('App\Models\User', 'conseiller_id');
+        return $this->belongsTo(Memoire::class);
     }
 }

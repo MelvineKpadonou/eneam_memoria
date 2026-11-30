@@ -13,6 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('memoire_id')->constrained('memoires')->cascadeOnDelete();
             $table->timestamp('date_lecture')->useCurrent();
+        
         });
     }
 
