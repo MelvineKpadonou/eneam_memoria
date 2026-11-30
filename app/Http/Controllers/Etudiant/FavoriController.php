@@ -11,13 +11,11 @@ use Illuminate\Http\Request;
 
 class FavoriController extends Controller
 {
-    public function index(): View
+  public function index(): View
 {
-
-    $favoris = auth()->user()->favoris()->with(['filiere', 'anneeAcademique', 'auteur'])->get();
-
-   
-    $memoires = $favoris->pluck('memoire');
+    $memoires = auth()->user()->favoris()
+        ->with(['filiere', 'anneeAcademique', 'auteur'])
+        ->get();
 
     return view('Etudiant.favoris.index', compact('memoires'));
 }

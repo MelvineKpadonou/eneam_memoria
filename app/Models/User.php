@@ -37,8 +37,9 @@ class User extends Authenticatable
         return $this->hasMany(Consultation::class, 'conseiller_id');
     }
 
-    public function favoris(): HasMany
-    {
-        return $this->hasMany(Favori::class);
-    }
+
+public function favoris()
+{
+    return $this->belongsToMany(Memoire::class, 'favoris', 'user_id', 'memoire_id');
+}
 }

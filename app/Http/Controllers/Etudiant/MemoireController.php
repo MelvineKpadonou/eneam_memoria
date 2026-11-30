@@ -106,6 +106,12 @@ class MemoireController extends Controller
     // Lecture en ligne (Affiche la vue avec l'iframe/PDF.js)
     public function lire(Memoire $memoire)
     {
+        // Enregistrer la consultation dans l'historique
+        $memoire->consultations()->create([
+            'user_id' => auth()->id(),
+            'date_lecture' => now(),
+        ]);
+
         return view('Etudiant.memoires.lire', ['memoire' => $memoire]);
     }
 

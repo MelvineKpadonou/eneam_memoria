@@ -4,7 +4,7 @@
     Cette action est définitive. Téléchargez vos données avant de continuer.
 </p>
 
-<form method="POST" action="{{ route('profile.destroy') }}">
+<form method="POST" action="{{ request()->routeIs('admin.*') ? route('admin.profile.destroy') : route('profile.destroy') }}">
     @csrf
     @method('DELETE')
 

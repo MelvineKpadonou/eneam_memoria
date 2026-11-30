@@ -82,13 +82,14 @@ Route::middleware(['auth', 'role:validateur'])->prefix('validateur')->name('vali
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
 
     // --- TABLEAU DE BORD ADMIN ---
-  Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     // --- MÉMOIRES (ADMIN) ---
     Route::get('/memoires', [AdminMemoireController::class, 'index'])->name('memoires.index');
     Route::get('/memoires/{memoire}', [AdminMemoireController::class, 'show'])->name('memoires.show');
     Route::post('/memoires/{memoire}/valider', [AdminMemoireController::class, 'valider'])->name('memoires.valider');
     Route::post('/memoires/{memoire}/rejeter', [AdminMemoireController::class, 'rejeter'])->name('memoires.rejeter');
+    Route::get('/memoires/{memoire}/rejeter', [AdminMemoireController::class, 'formRejet'])->name('memoires.formRejet');
     Route::get('/memoires/{memoire}/lire', [AdminMemoireController::class, 'lire'])->name('memoires.lire');
 
     // --- GESTION DES UTILISATEURS ---
@@ -108,10 +109,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [AdminProfileController::class, 'destroy'])->name('profile.destroy');
-
-    Route::post('/memoires/{memoire}/valider', [AdminMemoireController::class, 'valider'])->name('memoires.valider');
-    Route::post('/memoires/{memoire}/rejeter', [AdminMemoireController::class, 'rejeter'])->name('memoires.rejeter');
-    Route::get('/memoires/{memoire}/rejeter', [AdminMemoireController::class, 'formRejet'])->name('memoires.formRejet');
 });
 
 require __DIR__.'/auth.php';

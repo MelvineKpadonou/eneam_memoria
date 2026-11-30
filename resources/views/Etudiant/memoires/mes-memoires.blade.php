@@ -95,9 +95,7 @@
                             </div>
                             <h4 class="text-muted">Aucun mémoire déposé</h4>
                             <p class="text-muted mb-4">Vous n'avez encore soumis aucun mémoire.</p>
-                            <a href="{{ route('memoires.create') }}" class="btn btn-primary">
-                                <i class="bi bi-plus-lg"></i> Déposer mon premier mémoire
-                            </a>
+                            
                         </div>
                     @endforelse
                 </div>

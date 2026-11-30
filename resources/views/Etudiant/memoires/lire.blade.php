@@ -18,7 +18,7 @@
                 </div>
 
                 <div class="d-flex gap-2">
-                    <a href="{{ route('memoires.show', $memoire) }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('memoires.index', $memoire) }}" class="btn btn-outline-secondary">
                         <i class="bi bi-arrow-left"></i> Retour à la fiche
                     </a>
 

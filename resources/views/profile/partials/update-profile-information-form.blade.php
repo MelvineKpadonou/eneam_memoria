@@ -4,7 +4,7 @@
     @csrf
 </form>
 
-<form method="POST" action="{{ route('profile.update') }}">
+<form method="POST" action="{{ request()->routeIs('admin.*') ? route('admin.profile.update') : route('profile.update') }}">
     @csrf
     @method('PATCH')
 
