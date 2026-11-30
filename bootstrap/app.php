@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\CheckStudentProfile;
+use App\Http\Middleware\RedirectIfRole;
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // 👇 Enregistrement de vos middlewares personnalisés
+        $middleware->alias([
+            'CheckStudentProfile' => CheckStudentProfile::class,
+            'RedirectIfRole' => RedirectIfRole::class,
+            'role' => RoleMiddleware::class,
+
+            // Ajoutez d'autres middlewares ici si besoin (ex: 'role' => ...)
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
